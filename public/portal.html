@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cổng thí sinh | Cao đẳng Bách Khoa</title>
+    <link rel="icon" type="image/png" href="/images/logo-cd-bk.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/portal.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+  </head>
+  <body>
+    <header class="portal-header">
+      <a class="brand" href="/">
+        <img src="/images/logo-cd-bk.png" alt="Trường Cao đẳng Bách Khoa" />
+        <span>CỔNG THÍ SINH</span>
+      </a>
+      <nav>
+        <a href="/">Trang chủ</a>
+        <div id="accountMenu" class="account hidden"></div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <small>CỔNG THÍ SINH</small>
+        <h1>Hồ sơ xét tuyển của tôi</h1>
+        <p>Theo dõi thông tin, bổ sung hồ sơ và tra cứu kết quả.</p>
+      </section>
+      <section id="login" class="panel">
+        <h2>Đăng nhập</h2>
+        <form id="loginForm">
+          <input name="email" type="email" placeholder="Email" required autocomplete="username" />
+          <input
+            name="password"
+            type="password"
+            placeholder="Mật khẩu"
+            required
+            autocomplete="current-password"
+          />
+          <button type="submit">Đăng nhập</button>
+          <p id="err" role="alert"></p>
+        </form>
+      </section>
+      <section id="content" class="hidden">
+        <section class="panel profile-panel" id="profile">
+          <h2>Thông tin tài khoản</h2>
+          <form id="profileForm" class="profile-form">
+            <label>Họ và tên<input name="fullName" required maxlength="100" /></label>
+            <label>Email<input id="profileEmail" disabled /></label>
+            <label>Số điện thoại<input name="phone" maxlength="30" /></label>
+            <button type="submit">Lưu thông tin</button>
+            <p id="profileMessage" role="status"></p>
+          </form>
+        </section>
+        <div class="section-title">
+          <h2>Hồ sơ xét tuyển</h2>
+          <button id="newApplication" type="button">+ Tạo hồ sơ</button>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div id="cards" aria-live="polite"></div>
+        <div id="portalToast" class="portal-toast" role="status"></div>
+      </section>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/portal.js"></script>
+  </body>
+</html>

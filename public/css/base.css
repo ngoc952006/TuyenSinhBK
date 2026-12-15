@@ -1,0 +1,775 @@
+/* Kiểu dùng chung cho cả 3 trang (nạp sau CSS riêng của từng trang). */
+:root {
+  --navy: #102c52;
+  --blue: #1769aa;
+  --blue2: #2f8ed6;
+  --font: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+}
+:focus-visible {
+  outline: 2px solid #397ec8;
+  outline-offset: 2px;
+}
+
+/* ---- Thành phần chung đã có từ trước ---- */
+.topbar nav {
+  flex-wrap: wrap;
+}
+.topbar nav a {
+  white-space: nowrap;
+}
+.top-actions {
+  flex-shrink: 0;
+}
+.apply-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1769aa;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.apply-link:hover,
+.text-btn:hover {
+  text-decoration: underline;
+}
+.admission-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.admission-columns h3 {
+  margin: 0 0 12px;
+}
+.admission-card {
+  display: grid;
+  gap: 5px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid #e5edf4;
+  border-radius: 12px;
+  background: #fff;
+}
+.admission-card > span {
+  color: #667b91;
+  font-size: 13px;
+}
+.round-status {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #edf2f7;
+  font-weight: 700;
+}
+.round-status.open {
+  color: #167346;
+  background: #e1f7eb;
+}
+.round-status.closed {
+  color: #a82a2a;
+  background: #ffebeb;
+}
+.admission-notice {
+  margin-top: 12px;
+  color: #8a5700;
+}
+.form-error,
+.error {
+  min-height: 1.4em;
+  color: #b42318;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.hidden {
+  display: none !important;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.section-title h2 {
+  margin: 0;
+}
+.profile-panel {
+  max-width: none;
+}
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.profile-form label,
+.resource-form-grid label,
+.admin-dialog label {
+  display: grid;
+  gap: 7px;
+  color: #4a5d77;
+  font-weight: 600;
+}
+.profile-form input,
+.application-dialog input,
+.application-dialog select,
+.admin-dialog input,
+.admin-dialog select,
+.admin-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d8e0ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2c45;
+  font: inherit;
+}
+.profile-form button,
+.application-dialog button[type='submit'],
+.admin-dialog button[type='submit'] {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769bd;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.profile-form #profileMessage {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.application-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+.application-heading p {
+  margin: 0 0 8px;
+  color: #728198;
+}
+.application-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.application-actions button,
+.secondary {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769bd;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.application-actions .secondary,
+.secondary {
+  background: #edf3fa;
+  color: #24466d;
+}
+.evidence-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.evidence-list a {
+  color: #1769bd;
+}
+.portal-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: #102b56;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+.portal-toast.show {
+  opacity: 1;
+}
+.application-dialog,
+.admin-dialog {
+  width: min(760px, calc(100% - 24px));
+  max-height: min(90vh, 900px);
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid #dce5f0;
+  border-radius: 15px;
+  color: #1c2b44;
+  box-shadow: 0 20px 70px #102b5633;
+}
+.application-dialog::backdrop,
+.admin-dialog::backdrop {
+  background: #102b5677;
+}
+.application-dialog form,
+.admin-dialog form {
+  display: grid;
+  gap: 16px;
+}
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+.dialog-heading h2 {
+  margin: 5px 0 0;
+}
+.dialog-heading small {
+  color: #2872c8;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.dialog-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #edf3fa;
+  color: #24466d;
+  font-size: 24px;
+  cursor: pointer;
+}
+.form-grid,
+.resource-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.form-grid label,
+.file-label {
+  display: grid;
+  gap: 7px;
+  color: #4a5d77;
+  font-weight: 600;
+}
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+.file-label {
+  padding: 12px;
+  border: 1px dashed #c3d0e0;
+  border-radius: 9px;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.dialog-actions button {
+  min-height: 40px;
+}
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+}
+.checkbox-label input {
+  width: auto;
+}
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.report-card {
+  min-width: 0;
+  padding: 18px;
+}
+.report-card h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+.bar-chart {
+  display: grid;
+  gap: 11px;
+}
+.bar-item {
+  min-width: 0;
+}
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+.bar-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bar-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf2f7;
+}
+.bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1769bd, #50a1e2);
+}
+.empty-chart,
+.resource-error {
+  color: #718096;
+}
+.stat-filters {
+  align-items: end;
+}
+.stat-filters label {
+  flex: 1;
+}
+.admin-dialog {
+  width: min(640px, calc(100% - 24px));
+}
+.announcement-admin-dialog {
+  width: min(760px, calc(100% - 32px));
+  padding: 0;
+  overflow: hidden;
+}
+.announcement-admin-dialog form {
+  max-height: min(82vh, 760px);
+  overflow: hidden;
+  gap: 0;
+}
+.announcement-dialog-heading {
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e8eef5;
+}
+.announcement-dialog-heading h2 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+.announcement-admin-dialog .dialog-close {
+  flex: 0 0 auto;
+}
+.announcement-form-body {
+  display: grid;
+  gap: 14px;
+  padding: 20px 24px 18px;
+  overflow-y: auto;
+}
+.announcement-field {
+  display: grid;
+  gap: 7px;
+  color: #4a5d77;
+  font-size: 13px;
+  font-weight: 700;
+}
+.announcement-field input,
+.announcement-field select,
+.announcement-field textarea {
+  width: 100%;
+  border: 1px solid #d8e0ec;
+  border-radius: 9px;
+  background: #fff;
+  color: #1c2c45;
+  font: inherit;
+  font-weight: 500;
+}
+.announcement-field input,
+.announcement-field select {
+  height: 44px;
+  padding: 0 12px;
+}
+.announcement-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.7;
+}
+.announcement-field input:focus,
+.announcement-field select:focus,
+.announcement-field textarea:focus {
+  border-color: #1769bd;
+  outline: 3px solid #1769bd18;
+}
+.field-label-with-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.character-count {
+  color: #8a9aab;
+  font-size: 11px;
+  font-weight: 500;
+}
+.announcement-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+  gap: 12px;
+  align-items: end;
+}
+.publish-setting {
+  display: grid !important;
+  grid-template-columns: 36px 1fr 18px;
+  align-items: center;
+  min-height: 68px;
+  padding: 10px 12px;
+  border: 1px solid #dfe7ef;
+  border-radius: 9px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+.publish-setting-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e3f3e9;
+  color: #167346;
+  font-size: 14px;
+}
+.publish-setting span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #24466d;
+  font-size: 12px;
+}
+.publish-setting small {
+  color: #7c8da0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.publish-setting input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1769bd;
+}
+.announcement-dialog-actions {
+  position: sticky;
+  bottom: 0;
+  justify-content: flex-end;
+  padding: 12px 24px;
+  border-top: 1px solid #e8eef5;
+  background: #fff;
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) 2fr;
+  gap: 8px 14px;
+  margin: 16px 0 0;
+}
+.details-grid dt {
+  color: #718096;
+  font-size: 13px;
+}
+.details-grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.resource-error {
+  padding: 18px;
+}
+@media (max-width: 760px) {
+  .announcement-admin-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100vh - 20px);
+  }
+  .announcement-admin-dialog form {
+    max-height: calc(100vh - 20px);
+  }
+  .announcement-dialog-heading {
+    padding: 16px;
+  }
+  .announcement-form-body {
+    padding: 16px;
+  }
+  .announcement-settings {
+    grid-template-columns: 1fr;
+  }
+  .publish-setting {
+    min-height: 62px;
+  }
+  .announcement-dialog-actions {
+    padding: 10px 16px;
+  }
+  .announcement-dialog-actions button {
+    flex: 1;
+  }
+  .admission-columns,
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    align-items: start;
+  }
+  .application-dialog,
+  .admin-dialog {
+    padding: 17px;
+  }
+  .form-grid,
+  .resource-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid .wide {
+    grid-column: auto;
+  }
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .details-grid dd {
+    margin-bottom: 9px;
+  }
+  .application-heading {
+    flex-direction: column;
+  }
+  .application-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---- Menu tài khoản (tên người dùng + menu thả xuống) ---- */
+.account {
+  position: relative;
+}
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font: 700 13px/1.2 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-trigger .caret {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.topbar .account-trigger {
+  background: #eaf5ff;
+  color: var(--blue);
+}
+.top .account-trigger,
+.portal-header .account-trigger {
+  background: #ffffff24;
+  color: #fff;
+}
+.account-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 60;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e1eaf2;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px #14325a24;
+}
+.account-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.account.open > .account-menu,
+.account:has(:focus-visible) > .account-menu {
+  display: block;
+}
+@media (hover: hover) {
+  .account:hover > .account-menu {
+    display: block;
+  }
+}
+.account-info {
+  padding: 8px 12px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #edf2f6;
+  font-size: 12px;
+  color: #6f8498;
+}
+.account-info b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--navy);
+  font-size: 13px;
+  word-break: break-all;
+}
+.account-menu a,
+.account-menu button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #24466d;
+  font: 600 13px/1.4 var(--font);
+  letter-spacing: 0;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.account-menu a:hover,
+.account-menu button:hover {
+  background: #eef5fb;
+}
+.account-menu button.danger {
+  color: #b42318;
+}
+.account-menu button.danger:hover {
+  background: #fdeceb;
+}
+@media (max-width: 760px) {
+  .topbar .account {
+    width: 100%;
+  }
+  .topbar .account-trigger {
+    max-width: none;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .topbar .account-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 8px;
+  }
+  .topbar .account-menu::before {
+    display: none;
+  }
+  .topbar .account:hover > .account-menu {
+    display: none;
+  }
+  .topbar .account.open > .account-menu {
+    display: block;
+  }
+}
+
+/* ---- Hộp thoại xác nhận, đổi mật khẩu và thông báo nhỏ ---- */
+.confirm-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px #09254350;
+  color: #17233c;
+  font-family: var(--font);
+}
+.confirm-dialog::backdrop {
+  background: #102c5266;
+}
+.confirm-dialog form {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+.confirm-dialog h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--navy);
+}
+.confirm-dialog p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2c3e57;
+}
+.confirm-dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #526b82;
+}
+.confirm-dialog input {
+  padding: 11px 12px;
+  border: 1px solid #d8e0ec;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+}
+.confirm-dialog .confirm-error {
+  min-height: 1.2em;
+  font-size: 12px;
+  color: #b42318;
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.confirm-dialog .confirm-actions button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  font: 700 13px var(--font);
+  cursor: pointer;
+}
+.confirm-dialog .confirm-cancel {
+  background: #edf3fa;
+  color: #24466d;
+}
+.confirm-dialog .confirm-ok {
+  background: var(--blue);
+  color: #fff;
+}
+.flash {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  padding: 12px 18px;
+  border-radius: 9px;
+  background: #143c61;
+  color: #fff;
+  font: 600 13px var(--font);
+  box-shadow: 0 8px 30px #0c2d4b30;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.25s;
+  pointer-events: none;
+}
+.flash.show {
+  opacity: 1;
+  transform: none;
+}
+.application-actions button.danger {
+  background: #fdeceb;
+  color: #b42318;
+}
+.application-dialog .score-fields {
+  display: contents;
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quản trị tuyển sinh | Cao đẳng Bách Khoa</title>
+    <link rel="icon" type="image/png" href="/images/logo-cd-bk.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="/" class="brand">
+        <img src="/images/logo-cd-bk.png" alt="Trường Cao đẳng Bách Khoa" />
+        <span>QUẢN LÝ TUYỂN SINH</span>
+      </a>
+      <div class="top-right"><div id="accountMenu" class="account hidden"></div></div>
+    </header>
+    <main class="wrap">
+      <section id="loginPanel" class="login card">
+        <div class="eyebrow">KHU VỰC QUẢN LÝ</div>
+        <h1>Đăng nhập hệ thống</h1>
+        <p>Dành cho cán bộ tuyển sinh và quản trị viên.</p>
+        <form id="loginForm">
+          <label>Email<input name="email" type="email" required autocomplete="username" /></label>
+          <label
+            >Mật khẩu<input name="password" type="password" required autocomplete="current-password"
+          /></label>
+          <button class="btn primary" type="submit">Đăng nhập</button>
+          <div id="loginError" class="error" role="alert"></div>
+        </form>
+      </section>
+      <section id="dashboard" class="hidden">
+        <div class="heading">
+          <div>
+            <div class="eyebrow">HỆ THỐNG TUYỂN SINH TRỰC TUYẾN</div>
+            <h1>Bảng điều khiển</h1>
+            <p>Quản lý hồ sơ, ngành học và các đợt tuyển sinh.</p>
+          </div>
+          <a href="/" class="btn ghost">← Trang tuyển sinh</a>
+        </div>
+        <nav class="tabs">
+          <button class="tab active" data-tab="applications">Hồ sơ & thống kê</button>
+          <button class="tab admin-only" data-tab="majors">Ngành tuyển sinh</button>
+          <button class="tab admin-only" data-tab="rounds">Đợt tuyển sinh</button>
+          <button class="tab admin-only" data-tab="methods">Phương thức xét tuyển</button>
+          <button class="tab" data-tab="announcements">Thông báo</button>
+          <button class="tab admin-only" data-tab="admission">Xét tuyển tự động</button>
+        </nav>
+        <section id="tab-applications" class="tab-panel">
+          <div class="card filters stat-filters">
+            <label
+              >Đợt<select id="roundFilter">
+                <option value="">Tất cả đợt</option>
+              </select></label
+            >
+            <label
+              >Ngành<select id="majorFilter">
+                <option value="">Tất cả ngành</option>
+              </select></label
+            >
+            <button id="refresh" class="btn primary">Cập nhật báo cáo</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Tổng hồ sơ</span><strong id="total">0</strong></div>
+            <div class="stat"><span>Chờ xét duyệt</span><strong id="submitted">0</strong></div>
+            <div class="stat"><span>Đã duyệt</span><strong id="approved">0</strong></div>
+            <div class="stat"><span>Yêu cầu bổ sung</span><strong id="supplement">0</strong></div>
+            <div class="stat"><span>Từ chối</span><strong id="rejected">0</strong></div>
+            <div class="stat"><span>Trúng tuyển</span><strong id="admitted">0</strong></div>
+          </div>
+          <div class="report-grid">
+            <section class="card report-card">
+              <h2>Hồ sơ theo trạng thái</h2>
+              <div id="statusChart" class="bar-chart"></div>
+            </section>
+            <section class="card report-card">
+              <h2>Hồ sơ theo ngành</h2>
+              <div id="majorChart" class="bar-chart"></div>
+            </section>
+            <section class="card report-card">
+              <h2>Hồ sơ theo đợt</h2>
+              <div id="roundChart" class="bar-chart"></div>
+            </section>
+            <section class="card report-card">
+              <h2>Hồ sơ theo tỉnh/thành</h2>
+              <div id="provinceChart" class="bar-chart"></div>
+            </section>
+            <section class="card report-card">
+              <h2>Chỉ tiêu & trúng tuyển</h2>
+              <div id="quotaChart" class="bar-chart"></div>
+            </section>
+          </div>
+          <div class="card filters application-filters">
+            <input id="search" placeholder="Tìm tên, email thí sinh..." aria-label="Tìm tên hoặc email" />
+            <select id="status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="submitted">Chờ xét duyệt</option>
+              <option value="supplement">Yêu cầu bổ sung</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Từ chối</option>
+              <option value="admitted">Trúng tuyển</option>
+            </select>
+            <select id="sort">
+              <option value="-score">Điểm cao → thấp</option>
+              <option value="score">Điểm thấp → cao</option>
+              <option value="-createdAt">Mới nhất</option>
+              <option value="submittedAt">Nộp sớm nhất</option>
+            </select>
+            <button id="exportCsv" class="btn ghost">Xuất CSV</button>
+          </div>
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thí sinh</th>
+                    <th>Ngành</th>
+                    <th>Đợt</th>
+                    <th>Điểm</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày nộp</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="rows">
+                  <tr>
+                    <td colspan="7">Đang tải...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button id="prev" class="btn ghost">← Trước</button><span id="pageInfo">Trang 1</span
+              ><button id="next" class="btn ghost">Sau →</button>
+            </div>
+          </div>
+        </section>
+        <section id="tab-majors" class="tab-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Ngành tuyển sinh</h2>
+              <p>Quản lý mã ngành, tên ngành và chỉ tiêu.</p>
+            </div>
+            <button class="btn primary" data-create="majors">+ Thêm ngành</button>
+          </div>
+          <div id="majorsTable"></div>
+        </section>
+        <section id="tab-rounds" class="tab-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Đợt tuyển sinh</h2>
+              <p>Chỉ đợt đang mở mới cho phép thí sinh nộp hồ sơ.</p>
+            </div>
+            <button class="btn primary" data-create="admission-rounds">+ Thêm đợt</button>
+          </div>
+          <div id="roundsTable"></div>
+        </section>
+        <section id="tab-methods" class="tab-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Phương thức xét tuyển</h2>
+              <p>Quản lý phương thức và tổ hợp môn.</p>
+            </div>
+            <button class="btn primary" data-create="methods">+ Thêm phương thức</button>
+          </div>
+          <div id="methodsTable"></div>
+        </section>
+        <section id="tab-announcements" class="tab-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Thông báo tuyển sinh</h2>
+              <p>Đăng thông báo công khai trên trang chủ hoặc lưu bản nháp.</p>
+            </div>
+            <button class="btn primary" id="newAnnouncement">+ Thêm thông báo</button>
+          </div>
+          <div id="announcementsTable"></div>
+        </section>
+        <section id="tab-admission" class="tab-panel hidden">
+          <div class="card admission-box">
+            <div class="eyebrow">CÔNG CỤ QUẢN TRỊ</div>
+            <h2>Xét tuyển tự động theo chỉ tiêu</h2>
+            <p>
+              Chỉ chạy khi đợt đã đóng. Logic minh họa theo điểm và chỉ tiêu, cần cấu hình theo quy chế áp
+              dụng.
+            </p>
+            <label>Chọn đợt tuyển sinh<select id="admissionRound"></select></label
+            ><button id="runAdmission" class="btn primary">Thực hiện xét tuyển</button>
+            <div id="admissionResult"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <template id="announcementFormTemplate">
+      <form>
+        <div class="dialog-heading announcement-dialog-heading">
+          <div>
+            <small>THÔNG BÁO TUYỂN SINH</small>
+            <h2 data-announcement-form-title></h2>
+          </div>
+          <button type="button" class="dialog-close" data-close aria-label="Đóng">×</button>
+        </div>
+        <div class="announcement-form-body">
+          <label class="announcement-field">
+            <span>Tiêu đề</span>
+            <input name="title" required maxlength="200" placeholder="Nhập tiêu đề thông báo" />
+          </label>
+          <label class="announcement-field">
+            <span class="field-label-with-count">
+              <span>Nội dung</span>
+              <span class="character-count" data-content-count>0/10000</span>
+            </span>
+            <textarea name="content" rows="8" required maxlength="10000" placeholder="Nhập nội dung thông báo..."></textarea>
+          </label>
+          <div class="announcement-settings">
+            <label class="announcement-field">
+              <span>Gắn với đợt tuyển sinh</span>
+              <select name="round" data-announcement-round>
+                <option value="">Không gắn đợt</option>
+              </select>
+            </label>
+            <label class="publish-setting">
+              <span class="publish-setting-icon" aria-hidden="true">✓</span>
+              <span>
+                <b>Đăng công khai</b>
+                <small>Hiển thị trên trang chủ ngay sau khi lưu</small>
+              </span>
+              <input name="published" type="checkbox" />
+            </label>
+          </div>
+          <p class="form-error" role="alert"></p>
+        </div>
+        <div class="dialog-actions announcement-dialog-actions">
+          <button type="button" class="btn ghost" data-close>Hủy</button>
+          <button class="btn primary" type="submit" data-announcement-save>Lưu thông báo</button>
+        </div>
+      </form>
+    </template>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

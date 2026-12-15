@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cổng tuyển sinh | Cao đẳng Bách Khoa</title>
+    <link rel="icon" type="image/png" href="/images/logo-cd-bk.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+  </head>
+  <body>
+    <div class="utility-bar">
+      <span>TUYỂN SINH NĂM HỌC 2026</span>
+      <div><a href="tel:02466839668">Hotline: 024 668 39 668</a><a href="mailto:lienhe@caodangbachkhoa.edu.vn">Liên hệ</a></div>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <img src="/images/logo-cd-bk.png" alt="Trường Cao đẳng Bách Khoa" />
+        <span><b>TRƯỜNG CAO ĐẲNG BÁCH KHOA</b><small>CỔNG TUYỂN SINH TRỰC TUYẾN</small></span>
+      </a>
+      <nav>
+        <a href="#home">Trang chủ</a><a href="#majors">Ngành tuyển sinh</a
+        ><a href="#admissions">Đợt & phương thức</a><a href="#announcements">Thông báo</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn btn-light" id="loginOpen">Đăng nhập</button
+        ><button class="btn btn-primary" id="registerOpen">Đăng ký</button>
+        <div id="accountMenu" class="account hidden"></div>
+      </div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="eyebrow" id="heroYear">TUYỂN SINH NĂM HỌC 2026</span>
+          <h1>Trường Cao đẳng<br /><em>đào tạo chất lượng cao tại miền Bắc</em></h1>
+          <p>
+            Đào tạo gắn liền với doanh nghiệp, thực tập có lương và hỗ trợ việc làm sau tốt nghiệp.
+          </p>
+          <img class="hero-admission" src="/images/hero.png" alt="Tuyển sinh 2026 - Xét học bạ sớm - Trúng tuyển ngay" />
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#majors">XEM CÁC NGÀNH ĐÀO TẠO <span>→</span></a
+            ><button class="btn btn-red btn-lg" id="heroApply">ĐĂNG KÝ XÉT TUYỂN</button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/images/campus.png" alt="Sinh viên Trường Cao đẳng Bách Khoa" />
+          <div class="hero-badge"><strong>2000+</strong><span>Doanh nghiệp tuyển dụng</span></div>
+        </div>
+      </section>
+      <section class="stats">
+        <div><strong id="statMajors">–</strong><span>Ngành đang tuyển</span></div>
+        <div><strong id="statMethods">–</strong><span>Phương thức xét tuyển</span></div>
+        <div><strong id="statRounds">–</strong><span>Đợt đang mở</span></div>
+        <div><strong id="statAnnouncements">–</strong><span>Thông báo đang đăng</span></div>
+      </section>
+      <section class="section" id="majors">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CHỌN HƯỚNG ĐI CỦA BẠN</span>
+            <h2>Ngành tuyển sinh</h2>
+            <p>Tìm hiểu chương trình đào tạo phù hợp với sở thích và mục tiêu nghề nghiệp.</p>
+          </div>
+          <div class="search-wrap">
+            <span>⌕</span><input id="majorSearch" placeholder="Tìm ngành học..." />
+          </div>
+        </div>
+        <div id="majorGrid" class="major-grid">
+          <div class="loading-card">Đang tải danh sách ngành...</div>
+        </div>
+      </section>
+      <section class="section" id="admissions">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">THÔNG TIN TUYỂN SINH</span>
+            <h2>Đợt tuyển sinh & phương thức</h2>
+            <p>Thời gian và phương thức xét tuyển được cập nhật theo dữ liệu của nhà trường.</p>
+          </div>
+        </div>
+        <div id="admissionInfo" class="admission-info">
+          <div class="loading-card">Đang tải thông tin tuyển sinh...</div>
+        </div>
+      </section>
+      <section class="feature-band">
+        <div class="feature-icon">✦</div>
+        <div>
+          <span class="eyebrow">XÉT TUYỂN TRỰC TUYẾN</span>
+          <h2>Sẵn sàng cho hành trình mới?</h2>
+          <p>Tạo tài khoản, hoàn thiện hồ sơ và theo dõi trạng thái xét tuyển mọi lúc.</p>
+        </div>
+        <button class="btn btn-white btn-lg" id="bandApply">Nộp hồ sơ ngay <span>→</span></button>
+      </section>
+      <section class="why-section">
+        <div class="why-image"><img src="/images/training.jpg" alt="Sinh viên thực hành tại doanh nghiệp" /></div>
+        <div class="why-content">
+          <span class="eyebrow">CHƯƠNG TRÌNH ĐÀO TẠO THỰC TIỄN</span>
+          <h2>LÝ DO LỰA CHỌN CAO ĐẲNG BÁCH KHOA</h2>
+          <div class="why-grid">
+            <article><span>01</span><div><h3>Cơ sở vật chất đầy đủ tiện nghi</h3><p>Xưởng thực hành, phòng thực tập, thư viện số và khu học tập nhóm.</p></div></article>
+            <article><span>02</span><div><h3>Đi học có lương</h3><p>Thực tập trực tiếp tại doanh nghiệp FDI và doanh nghiệp uy tín trong nước.</p></div></article>
+            <article><span>03</span><div><h3>Ra trường có việc</h3><p>Kết nối hơn 2000 doanh nghiệp hỗ trợ thực tập và tìm việc làm.</p></div></article>
+            <article><span>04</span><div><h3>Môi trường năng động, sáng tạo</h3><p>Hơn 20 câu lạc bộ sinh viên, hoạt động học thuật, văn nghệ và thể thao.</p></div></article>
+          </div>
+          <button class="btn btn-red" id="whyApply">ĐĂNG KÝ XÉT TUYỂN</button>
+        </div>
+      </section>
+      <section class="section process-section">
+        <div class="section-heading centered">
+          <div>
+            <span class="eyebrow">QUY TRÌNH ĐƠN GIẢN</span>
+            <h2>4 bước đăng ký xét tuyển</h2>
+            <p>Thực hiện hồ sơ trực tuyến nhanh chóng và thuận tiện.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span>01</span>
+            <h3>Tạo tài khoản</h3>
+            <p>Đăng ký tài khoản thí sinh bằng email và thông tin cá nhân.</p>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <h3>Chọn ngành</h3>
+            <p>Chọn ngành học, đợt tuyển sinh và phương thức xét tuyển.</p>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <h3>Nộp hồ sơ</h3>
+            <p>Điền thông tin, nhập điểm và gửi hồ sơ trực tuyến.</p>
+          </div>
+          <div class="step">
+            <span>04</span>
+            <h3>Tra cứu kết quả</h3>
+            <p>Theo dõi trạng thái và thông báo từ nhà trường.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section announcement-section" id="announcements">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">TIN TỨC MỚI NHẤT</span>
+            <h2>Thông báo tuyển sinh</h2>
+            <p>Cập nhật thông tin và các mốc thời gian quan trọng.</p>
+          </div>
+        </div>
+        <div id="announcementList" class="announcement-list">
+          <div class="loading-card">Đang tải thông báo...</div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img class="footer-logo" src="/images/logo-cd-bk.png" alt="Logo Cao đẳng Bách Khoa" />
+          <div>
+            <b>TRƯỜNG CAO ĐẲNG BÁCH KHOA</b>
+            <p>Cổng tuyển sinh trực tuyến</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Liên kết nhanh">
+          <b>Liên kết nhanh</b>
+          <a href="#majors">Ngành tuyển sinh</a>
+          <a href="#admissions">Đợt & phương thức</a>
+          <a href="#announcements">Thông báo</a>
+        </nav>
+        <!-- Thay bằng thông tin liên hệ thật của trường -->
+        <address class="footer-contact">
+          <b>Liên hệ tuyển sinh</b>
+          <span>Xã Đức Thượng, Huyện Hoài Đức, Hà Nội</span>
+          <a href="tel:02466839668"><span>Hotline:</span> 024 668 39 668</a>
+          <a href="tel:0868561156"><span>Hotline:</span> 0868 56 11 56</a>
+          <a href="mailto:lienhe@caodangbachkhoa.edu.vn"><span>Email:</span> lienhe@caodangbachkhoa.edu.vn</a>
+        </address>
+      </div>
+      <div class="footer-info">
+        <span>Hệ thống hỗ trợ đăng ký xét tuyển trực tuyến</span>
+        <span>© 2026 Cao đẳng Bách Khoa</span>
+      </div>
+    </footer>
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <template id="authTemplate">
+      <span class="eyebrow">CỔNG TUYỂN SINH</span>
+      <h2 data-auth-title></h2>
+      <p class="sub" data-auth-subtitle></p>
+      <form id="authForm">
+        <div class="form-group" data-register-only>
+          <label>Họ và tên</label>
+          <input name="fullName" required maxlength="100" placeholder="Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input name="email" type="email" required maxlength="254" placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input name="password" type="password" minlength="6" required placeholder="Tối thiểu 6 ký tự" />
+        </div>
+        <button class="btn btn-primary submit-btn" type="submit" data-auth-submit></button>
+        <p class="form-error" id="authError"></p>
+      </form>
+      <p class="switch-text">
+        <span data-auth-switch-label></span>
+        <button class="text-btn" id="authSwitch" type="button"></button>
+      </p>
+    </template>
+    <template id="majorCardTemplate">
+      <article class="major-card">
+        <button class="major-detail-button" type="button" data-major-detail aria-label="">
+          <div class="major-icon"></div>
+          <h3 data-major-name></h3>
+        </button>
+        <p data-major-description></p>
+        <div class="major-meta">
+          <span>Mã ngành <b data-major-code></b></span>
+          <span>Chỉ tiêu <b data-major-quota></b></span>
+        </div>
+        <button class="apply-link" type="button" data-major-detail>Xem chi tiết ngành →</button>
+      </article>
+    </template>
+    <template id="majorDetailTemplate">
+      <span class="eyebrow">CHI TIẾT NGÀNH ĐÀO TẠO</span>
+      <h2 data-major-detail-name></h2>
+      <p class="sub" data-major-detail-code></p>
+      <div class="major-detail-grid">
+        <div><span>Chỉ tiêu tuyển sinh</span><strong data-major-detail-quota></strong></div>
+        <div><span>Trạng thái</span><strong data-major-detail-status></strong></div>
+      </div>
+      <div class="major-detail-description">
+        <h3>Giới thiệu ngành</h3>
+        <p data-major-detail-description></p>
+      </div>
+      <div class="major-detail-actions">
+        <button class="btn btn-light" type="button" id="majorDetailClose">Đóng</button>
+        <button class="btn btn-primary" type="button" id="majorDetailApply">Đăng ký xét tuyển</button>
+      </div>
+    </template>
+    <template id="announcementCardTemplate">
+      <article class="announcement-card">
+        <button type="button" class="announcement-open" data-announcement-detail aria-label="">
+          <time class="announcement-date" data-announcement-date>
+            <strong data-announcement-day></strong><span data-announcement-month></span>
+          </time>
+          <div class="announcement-body">
+            <span class="announcement-round" data-announcement-round></span>
+            <h3 data-announcement-title></h3>
+            <p data-announcement-excerpt></p>
+            <span class="announcement-link">Xem chi tiết →</span>
+          </div>
+        </button>
+      </article>
+    </template>
+    <template id="announcementDetailTemplate">
+      <span class="eyebrow">THÔNG BÁO TUYỂN SINH</span>
+      <h2 data-announcement-detail-title></h2>
+      <p class="announcement-detail-meta">
+        <span data-announcement-detail-round></span>
+        <time data-announcement-detail-date></time>
+      </p>
+      <div class="announcement-detail-content" data-announcement-detail-content></div>
+      <div class="announcement-detail-actions">
+        <button class="btn btn-primary" type="button" id="announcementDetailClose">Đóng</button>
+      </div>
+    </template>
+    <template id="roundCardTemplate">
+      <article class="admission-card">
+        <b data-round-name></b>
+        <span data-round-period></span>
+        <span class="round-status" data-round-status></span>
+      </article>
+    </template>
+    <template id="methodCardTemplate">
+      <article class="admission-card">
+        <b data-method-name></b>
+        <span data-method-description></span>
+      </article>
+    </template>
+    <template id="applicationTemplate">
+      <span class="eyebrow">HỒ SƠ XÉT TUYỂN</span>
+      <h2>Đăng ký xét tuyển</h2>
+      <p class="sub">Điền thông tin chính xác để tạo hồ sơ nháp. Bạn có thể hoàn thiện và nộp hồ sơ tại Cổng thí sinh.</p>
+      <form id="applicationForm">
+        <div class="form-group">
+          <label>Ngành đăng ký</label>
+          <select name="major" required data-application-major></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Đợt tuyển sinh</label>
+            <select name="round" required data-application-round></select>
+          </div>
+          <div class="form-group">
+            <label>Phương thức</label>
+            <select name="method" required data-application-method></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Họ và tên</label>
+          <input name="fullName" required maxlength="100" data-application-full-name />
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Ngày sinh</label><input name="dob" type="date" /></div>
+          <div class="form-group"><label>Số điện thoại</label><input name="phone" maxlength="30" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Số CCCD</label><input name="identityNumber" maxlength="30" /></div>
+          <div class="form-group"><label>Tỉnh / Thành phố</label><input name="province" maxlength="100" required /></div>
+        </div>
+        <div class="form-group"><label>Địa chỉ</label><input name="address" maxlength="250" /></div>
+        <div class="form-group"><label>Tổ hợp xét tuyển</label><select name="combination" required></select></div>
+        <div class="form-row score-fields"></div>
+        <p id="applicationError" class="form-error"></p>
+        <button class="btn btn-primary submit-btn" type="submit">Tạo hồ sơ nháp →</button>
+      </form>
+    </template>
+    <script src="/js/common.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
